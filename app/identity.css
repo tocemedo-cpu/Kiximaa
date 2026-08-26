@@ -1,0 +1,41 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@400;600;700;800&display=swap');
+
+:root,
+[data-brand="kixima"] {
+  --black: #111111;
+  --navy: #14161c;
+  --red: #b8202e;
+  --cta: #e11d2a;
+  --gold: #d99a05;
+  --gold-ui: #f5c451;
+  --ivory: #f7f3ea;
+  --sand: #e8ddcf;
+  --portal: #f7f7f8;
+  --white: #ffffff;
+  --ink: #2d2a26;
+  --muted: #665f56;
+  --line: #ded9cf;
+  --font-display: "Sora", sans-serif;
+  --font-interface: "Inter", Arial, sans-serif;
+  --shell: 1240px;
+  --header: 76px;
+  --radius-sm: 5px;
+  --radius-md: 10px;
+  --radius-lg: 12px;
+  --role-accent: var(--red);
+  --role-support: var(--gold);
+  --status-success: #2b7d5b;
+  --status-warning: var(--gold);
+  --status-danger: var(--red);
+}
+
+/* As personas mudam apenas o papel semântico dos acentos. */
+[data-persona="buyer"] { --role-accent: var(--red); --role-support: var(--gold); }
+[data-persona="supplier"] { --role-accent: var(--gold); --role-support: var(--red); }
+[data-persona="company-admin"] { --role-accent: var(--black); --role-support: var(--red); }
+[data-persona="finance"] { --role-accent: var(--red); --role-support: var(--black); }
+[data-persona="system-admin"] { --role-accent: var(--black); --role-support: var(--gold); }
+
+.persona-accent { color: var(--role-accent); }
+.persona-accent-bg { background: var(--role-accent); color: var(--white); }
+.persona-accent-border { border-color: var(--role-accent); }
