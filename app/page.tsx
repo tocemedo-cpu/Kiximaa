@@ -1,5 +1,35 @@
 const portal = "https://kixima.net";
 
+<<<<<<< HEAD
+const navigation = [
+  ["Plataforma", "#plataforma"],
+  ["Demonstração", "#demonstracao"],
+  ["Para empresas", "#empresas"],
+  ["Como funciona", "#como-funciona"],
+  ["Diferenciais", "#diferenciais"],
+  ["Sectores", "#sectores"],
+  ["Avaliações", "#avaliacoes"],
+  ["Roadmap", "#roadmap"],
+  ["Sobre", "#sobre"],
+];
+
+function Arrow() { return <span aria-hidden="true">↗</span>; }
+
+function Brand({ inverse = false }: { inverse?: boolean }) {
+  return <a className={`brand ${inverse ? "brand-inverse" : ""}`} href="#top" aria-label="KIXIMA.NET — página inicial"><img src={inverse ? "/kixima-mark-reversed.png" : "/kixima-mark.png"} alt="" /><span>KIXIMA<small>.NET</small></span></a>;
+}
+
+function DashboardMockup({ compact = false }: { compact?: boolean }) {
+  return <div className={`dashboard-shell ${compact ? "dashboard-compact" : ""}`} aria-label="Pré-visualização da plataforma KIXIMA">
+    <div className="dashboard-top"><Brand /><nav><span>Visão geral</span><span>Mercado</span><span>Fornecedores</span></nav><i>AO</i></div>
+    <aside><b>+</b><span></span><span></span><span></span><span></span></aside>
+    <div className="dashboard-body"><p>BOM DIA</p><h3>O que precisa comprar?</h3><div className="search-bar"><span>Pesquise produtos, serviços ou fornecedores</span><b>⌕</b></div><div className="dashboard-kpis"><article><span>FORNECEDORES</span><strong>Rede verificada</strong><i className="dot green"></i></article><article><span>PROCESSO</span><strong>360° auditável</strong><i className="dot gold"></i></article><article><span>PAGAMENTO</span><strong>Até 7 dias</strong><i className="dot red"></i></article></div><div className="dashboard-table"><div><b>Oportunidades recentes</b><span>Estado</span></div><div><p>Equipamento industrial</p><i>ABERTO</i></div><div><p>Serviços de inspecção</p><i>EM ANÁLISE</i></div></div></div>
+  </div>;
+}
+
+function MobileMenu() {
+  return <details className="mobile-menu"><summary aria-label="Abrir menu"><span></span><span></span><span></span></summary><div>{navigation.map(([label, href]) => <a href={href} key={label}>{label}</a>)}<a href={`${portal}/login`}>Entrar</a><a className="button primary" href="mailto:geral@kixima.net?subject=Solicitar%20demonstração%20KIXIMA.NET">Solicitar demonstração</a></div></details>;
+=======
 const navGroups = [
   { label: "Sobre", featured: "Conheça a origem, a ambição e o impacto da KIXIMA.NET.", links: [["Sobre a Kixima", "#sobre"], ["A nossa história", "#historia"], ["Impacto e conteúdo local", "#impacto"], ["Notícias e perspectivas", "#noticias"], ["Carreiras", "#carreiras"]] },
   { label: "Soluções", featured: "Um ecossistema para quem compra, vende e desenvolve capacidade.", links: [["Para compradores", "#compradores"], ["Para fornecedores", "#fornecedores"], ["Marketplace B2B", "#marketplace"], ["Supplier Development", `${portal}/supplier-development`], ["Parceiros internacionais", `${portal}/parcerias`], ["Planos e preços", `${portal}/planos`]] },
@@ -20,10 +50,41 @@ function DesktopNavigation() {
 
 function MobileNavigation() {
   return <details className="mobile-nav"><summary aria-label="Abrir menu"><span></span><span></span><span></span></summary><div className="mobile-panel">{navGroups.map((group) => <details key={group.label}><summary>{group.label}<span>+</span></summary><div>{group.links.map(([label, href]) => <a href={href} key={label}>{label}</a>)}</div></details>)}<a className="mobile-login" href={`${portal}/login`}>Entrar</a><a className="button button-primary" href={`${portal}/cadastro`}>Registar empresa</a></div></details>;
+>>>>>>> 1838bd244236e7a3a4dcc6df105524b0ca84d990
 }
 
 export default function Home() {
   return <main id="top">
+<<<<<<< HEAD
+    <div className="top-strip"><span>E-MARKETPLACE B2B · SOURCE-TO-PAY</span><b>NASCIDO EM ANGOLA · PREPARADO PARA ÁFRICA</b></div>
+    <header className="site-header"><Brand /><nav aria-label="Navegação principal">{navigation.map(([label, href]) => <a href={href} key={label}>{label}</a>)}</nav><a className="login" href={`${portal}/login`}>Entrar</a><a className="button primary demo-button" href="mailto:geral@kixima.net?subject=Solicitar%20demonstração%20KIXIMA.NET">Solicitar<br />demonstração</a><MobileMenu /></header>
+
+    <section className="hero" aria-labelledby="hero-title"><div className="hero-copy"><p className="eyebrow"><i></i>A fonte dos seus negócios.</p><h1 id="hero-title">The state of the<br />art — <em>do<br />procurement à<br />execução.</em></h1><p className="hero-lead">O Oil &amp; Gas na palma da sua mão — e o seu negócio à distância de um clique.</p><p className="hero-note">Um conceito global. Uma solução local.</p><div className="hero-actions"><a className="button primary" href={`${portal}/cadastro`}>Registar empresa <Arrow /></a><a className="button outline" href="#demonstracao">Conhecer a plataforma</a></div></div><div className="hero-product"><div className="product-halo"></div><DashboardMockup compact /><div className="sam-diamond d-one"></div><div className="sam-diamond d-two"></div><div className="sam-diamond d-three"></div></div></section>
+
+    <section className="metrics" aria-label="Indicadores da proposta de valor"><article><strong>01×</strong><span>Due diligence<br />uma única vez</span></article><article><strong>360°</strong><span>Procurement<br />auditável</span></article><article><strong>7</strong><span>Pagamento em<br />até 7 dias</span></article><article><strong>UNSPSC</strong><span>Catálogo<br />estruturado</span></article></section>
+
+    <section className="section platform" id="plataforma"><div className="section-title"><p className="eyebrow"><i></i>A PLATAFORMA</p><h2>Um mercado transacional.<br /><em>Um ecossistema funcional.</em></h2></div><div className="platform-intro"><p>A KIXIMA integra descoberta, qualificação, contratação e execução numa experiência B2B concebida para reduzir a distância entre quem compra e quem está preparado para fornecer.</p><a className="text-link" href={`${portal}/cadastro`}>Entrar no ecossistema <Arrow /></a></div><div className="platform-grid"><article><span>01</span><h3>Marketplace B2B</h3><p>Produtos, serviços e capacidade empresarial classificados para facilitar a procura.</p></article><article><span>02</span><h3>Rede verificada</h3><p>Credenciamento estruturado para gerar confiança antes da primeira transacção.</p></article><article><span>03</span><h3>Execução integrada</h3><p>Pedido, ordem de compra, entrega, recepção e pagamento numa jornada rastreável.</p></article><article><span>04</span><h3>Visibilidade 360°</h3><p>Informação organizada para compradores, fornecedores e equipas de decisão.</p></article></div></section>
+
+    <section className="demo-section" id="demonstracao"><div className="demo-heading"><p className="eyebrow"><i></i>DEMONSTRAÇÃO DA EXPERIÊNCIA</p><h2>Procurement claro.<br />Decisões mais rápidas.</h2><p>Uma interface única para pesquisar, comparar, comprar e acompanhar a execução.</p></div><DashboardMockup /></section>
+
+    <section className="section business" id="empresas"><div className="section-title"><p className="eyebrow"><i></i>PARA EMPRESAS</p><h2>Duas necessidades.<br /><em>Uma só fonte.</em></h2></div><div className="business-grid"><article className="buyer-card"><span>COMPRADORES</span><h3>Mais escolha.<br />Mais controlo.</h3><p>Encontre fornecedores qualificados, transforme necessidades em ordens de compra e acompanhe a execução ponta a ponta.</p><ul><li>Pesquisa e comparação</li><li>Fornecedores credenciados</li><li>Rastreabilidade e controlo</li></ul><a href={`${portal}/cadastro`}>Registar como comprador <Arrow /></a></article><article className="supplier-card"><span>FORNECEDORES</span><h3>Mais mercado.<br />Mais previsibilidade.</h3><p>Apresente o seu catálogo, responda a oportunidades reais e transforme capacidade local em crescimento sustentável.</p><ul><li>Visibilidade empresarial</li><li>Acesso a oportunidades</li><li>Pagamento em até 7 dias</li></ul><a href={`${portal}/cadastro`}>Registar como fornecedor <Arrow /></a></article></div></section>
+
+    <section className="process-section" id="como-funciona"><div className="section-title light"><p className="eyebrow"><i></i>COMO FUNCIONA</p><h2>Da necessidade ao pagamento.</h2><p>Uma sequência simples para processos exigentes.</p></div><ol><li><span>01</span><i></i><h3>Credenciamento</h3><p>Dados e documentos são submetidos para verificação.</p></li><li><span>02</span><i></i><h3>Mercado</h3><p>Compradores pesquisam; fornecedores apresentam ofertas.</p></li><li><span>03</span><i></i><h3>Execução</h3><p>O pedido transforma-se em PO, entrega e recepção.</p></li><li><span>04</span><i></i><h3>Pagamento</h3><p>A jornada termina com rastreabilidade e previsibilidade.</p></li></ol></section>
+
+    <section className="section differentiators" id="diferenciais"><div className="section-title"><p className="eyebrow"><i></i>DIFERENCIAIS</p><h2>Confiança incorporada<br /><em>em cada etapa.</em></h2></div><div className="difference-grid"><article><b>✓</b><h3>Due diligence uma vez</h3><p>O fornecedor organiza a sua informação e beneficia da verificação em toda a rede.</p></article><article><b>↔</b><h3>Compradores e fornecedores</h3><p>As duas partes operam dentro do mesmo fluxo, com informação visível e estruturada.</p></article><article><b>◈</b><h3>Capacidade local visível</h3><p>Empresas angolanas ganham acesso, contexto e instrumentos para competir.</p></article><article><b>7</b><h3>Previsibilidade financeira</h3><p>O compromisso de pagamento reduz pressão de caixa e fortalece a execução.</p></article></div></section>
+
+    <section className="sectors" id="sectores"><div className="section-title"><p className="eyebrow"><i></i>SECTORES</p><h2>Nascido no Oil &amp; Gas.<br /><em>Preparado para crescer.</em></h2><p>A arquitectura da KIXIMA permite expandir o modelo a novas cadeias de valor sem perder o rigor do procurement industrial.</p></div><div>{["Oil & Gas","Energia","Mineração","Construção","Logística","Serviços profissionais"].map((sector,index)=><article key={sector}><span>{String(index+1).padStart(2,"0")}</span><h3>{sector}</h3><Arrow /></article>)}</div></section>
+
+    <section className="section evaluations" id="avaliacoes"><div className="section-title"><p className="eyebrow"><i></i>AVALIAÇÕES VERIFICADAS</p><h2>Reputação construída<br /><em>com transacções reais.</em></h2></div><div className="evaluation-card"><div className="stars">☆ ☆ ☆ ☆ ☆</div><h3>Feedback ligado à execução</h3><p>As avaliações serão recolhidas apenas de utilizadores verificados e associadas a transacções concluídas. Sem classificações inventadas. Sem comentários anónimos.</p><div><span>COMPRADOR VERIFICADO</span><span>FORNECEDOR VERIFICADO</span></div></div></section>
+
+    <section className="roadmap" id="roadmap"><div className="section-title light"><p className="eyebrow"><i></i>ROADMAP</p><h2>De Angola para África.</h2></div><ol><li><span>01</span><h3>Lançamento</h3><p>Marketplace e rede inicial para Oil &amp; Gas.</p></li><li><span>02</span><h3>Consolidação</h3><p>Mais compradores, fornecedores e execução digital.</p></li><li><span>03</span><h3>Expansão</h3><p>Novos sectores e capacidades empresariais.</p></li><li><span>04</span><h3>Escala africana</h3><p>Integração regional e novas oportunidades.</p></li></ol></section>
+
+    <section className="section about" id="sobre"><div className="about-mark"><img src="/kixima-mark-reversed.png" alt="" /><span>A FONTE</span></div><div><p className="eyebrow"><i></i>SOBRE A KIXIMA</p><h2>Uma inquietação transformada em infraestrutura.</h2><p>A KIXIMA nasceu de uma questão simples: por que razão empresas locais capazes continuam longe das oportunidades das grandes organizações?</p><p>Construímos uma ponte entre procura, capacidade e confiança. Levamos fornecedores qualificados até aos compradores e damos às empresas instrumentos para competir, executar e crescer.</p><blockquote>“Por que razão uma pequena empresa do Cazenga não pode fornecer a uma grande operadora?”</blockquote></div></section>
+
+    <section className="final-cta"><div><p className="eyebrow"><i></i>A SUA PRÓXIMA OPORTUNIDADE COMEÇA AQUI</p><h2>Faça parte da fonte.</h2><p>Entre no novo ecossistema africano de procurement.</p></div><div><a className="button light-button" href={`${portal}/cadastro`}>Registar empresa <Arrow /></a><a className="button dark-button" href="mailto:geral@kixima.net?subject=Solicitar%20demonstração%20KIXIMA.NET">Solicitar demonstração</a></div></section>
+
+    <footer><div className="footer-main"><div><Brand inverse /><p>The state of the art — do procurement à execução.</p></div><div><h3>Plataforma</h3><a href="#plataforma">Visão geral</a><a href="#demonstracao">Demonstração</a><a href="#empresas">Para empresas</a><a href="#como-funciona">Como funciona</a></div><div><h3>Empresa</h3><a href="#sobre">Sobre a Kixima</a><a href="#roadmap">Roadmap</a><a href="mailto:geral@kixima.net">Contactos</a><a href={`${portal}/login`}>Entrar</a></div><div><h3>Confiança</h3><a href="#diferenciais">Diferenciais</a><a href="#avaliacoes">Avaliações verificadas</a><a href={`${portal}/termos`}>Termos de uso</a><a href={`${portal}/privacidade`}>Privacidade</a></div></div><div className="footer-bottom"><span>© 2026 KIXIMA.NET. Todos os direitos reservados.</span><b>NASCIDO EM ANGOLA · PREPARADO PARA ÁFRICA</b></div></footer>
+=======
     <header className="site-header"><div className="header-inner"><Brand compact /><DesktopNavigation /><div className="header-actions"><a className="login-link" href={`${portal}/login`}>Entrar</a><a className="button button-primary button-small" href={`${portal}/cadastro`}>Registar empresa</a></div><MobileNavigation /></div></header>
 
     <section className="hero" aria-labelledby="hero-title"><div className="hero-pattern" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div><div className="hero-inner"><div className="hero-copy"><p className="kicker"><span></span> Marketplace B2B nascido em Angola</p><h1 id="hero-title">A fonte que liga <em>negócios.</em></h1><p className="hero-lead">Ligamos compradores a fornecedores qualificados num ecossistema seguro, transparente e auditável - preparado para o Oil &amp; Gas e construído para crescer além dele.</p><div className="hero-actions"><a className="button button-primary" href={`${portal}/cadastro`}>Registar a minha empresa <Arrow /></a><a className="button button-secondary" href="#como-funciona">Ver como funciona</a></div><div className="trust-line"><span><b>✓</b> Empresas verificadas</span><span><b>✓</b> Procurement garantido</span><span><b>✓</b> Operação auditável</span></div></div>
@@ -47,5 +108,6 @@ export default function Home() {
     <section className="final-cta"><div className="final-pattern" aria-hidden="true"></div><div><p className="eyebrow">A SUA PRÓXIMA OPORTUNIDADE PODE COMEÇAR AQUI</p><h2>Faça parte da fonte.</h2><p>Registe a sua empresa e entre num novo ecossistema de procurement africano.</p></div><a className="button button-light" href={`${portal}/cadastro`}>Registar empresa <Arrow /></a></section>
 
     <footer className="site-footer" id="contactos"><div className="footer-top"><div className="footer-brand"><Brand inverse /><p>Procurement garantido. Oportunidades ligadas. Capacidade africana visível.</p><div className="language"><span>🇦🇴</span> Português <b>⌄</b></div></div><div className="footer-column"><h3>Conheça a Kixima</h3><a href="#sobre">Sobre nós</a><a href="#historia">A nossa história</a><a href="#impacto">Impacto e conteúdo local</a><a id="noticias" href="#noticias">Notícias e perspectivas</a><a id="carreiras" href="#carreiras">Carreiras</a></div><div className="footer-column"><h3>Faça negócios connosco</h3><a href="#compradores">Comprar na Kixima</a><a href="#fornecedores">Vender na Kixima</a><a href={`${portal}/supplier-development`}>Supplier Development</a><a href={`${portal}/parcerias`}>Parceiros internacionais</a><a href={`${portal}/planos`}>Planos e preços</a></div><div className="footer-column" id="ajuda"><h3>Confiança e suporte</h3><a id="faq" href="#faq">Perguntas frequentes</a><a id="recursos" href="#recursos">Guias e recursos</a><a href="#confianca">Fornecedor verificado</a><a href={`${portal}/login`}>Aceder à minha conta</a><a href="mailto:geral@kixima.net">Contactar a Kixima</a></div></div><div className="footer-bottom"><span>© 2026 KIXIMA.NET. Todos os direitos reservados.</span><div><a href={`${portal}/termos`}>Termos de uso</a><a href={`${portal}/privacidade`}>Política de privacidade</a></div><span>Uma marca nascida em Angola.</span></div></footer>
+>>>>>>> 1838bd244236e7a3a4dcc6df105524b0ca84d990
   </main>;
 }
